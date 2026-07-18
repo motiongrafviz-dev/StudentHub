@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход — StudentHub{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <h1>Вход</h1>
+
+    <form method="post" class="auth-form" action="{% url 'login' %}">
+        {% csrf_token %}
+        {% for field in login_inputs %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <p class="field-error">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Войти</button>
+    </form>
+
+    <p class="form-footer">
+        Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+    </p>
+</div>
+{% endblock %}

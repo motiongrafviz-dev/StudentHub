@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать объявление — StudentHub{% endblock %}
+
+{% block content %}
+
+<div class="form-page form-page-wide">
+    <h1>Создать объявление</h1>
+
+    <form method="POST" class="auth-form" action="{% if edit == 0 %} {% url 'create_post' %} {% elif edit == 1 %} {% url 'edit_post' the_game_to_edit.id %} {% endif %}">
+        {% csrf_token %}
+
+        {% for field in advertisementform %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                    <p class="field-help">{{ field.help_text }}</p>
+                {% endif %}
+                {% if field.errors %}
+                    <p class="field-error">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <p class="field-error">{{ form.non_field_errors.0 }}</p>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">Разместить объявление</button>
+    </form>
+</div>
+
+{% endblock %}

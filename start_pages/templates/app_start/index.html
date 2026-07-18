@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}StudentHub — объявления для студентов{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Студенческие объявления в одном месте</h1>
+    <p class="hero-subtitle">
+        Учебники, техника, жильё, репетиторы и мероприятия — покупай, продавай и находи то, что нужно именно тебе.
+    </p>
+
+    <a href="" class="btn btn-secondary hero-cta">
+        + Разместить объявление
+    </a>
+</section>
+
+<section class="search-filter-section">
+
+    <form action="{% url 'sort_posts' %}" method="GET" class="search-form">
+        {% csrf_token %}
+
+        {% for field in searched_posts %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+            </div>
+        {% endfor %}
+
+        <label for="id_the_post" class="visually-hidden">Поиск объявлений</label>
+        <button type="submit" class="btn btn-primary search-btn">Найти</button>
+    </form>
+
+
+    <div class="ads-grid">
+        {% for ad in the_post %}
+            <div class="ad-card">
+                {% if ad.image %}
+                    <img src="{{ ad.image }}" alt="{{ ad.name }}" class="ad-card-image">
+                {% else %}
+                    <div class="ad-card-image ad-card-image-placeholder">Нет фото</div>
+                {% endif %}
+                <div class="ad-card-body">
+                    <h3 class="ad-card-title">{{ ad.name }}</h3>
+                    <p class="ad-card-price">{{ ad.price }} ₽</p>
+                    <p class="ad-card-city">{{ ad.city }}</p>
+                    <p class="ad-card-category">{{ ad.category.name }}</p>
+                    <p class="ad-card-author">Автор: {{ ad.athour }}</p>
+                </div>
+                <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
+                    {% csrf_token %}
+                    <button name="one_post" value="{{ ad.id }}" type="submit" class="btn-small btn-view">
+                        Посмотреть объявление
+                    </button>
+                </form>
+            </div>
+        {% empty %}
+            <p class="empty-state">Не нашло совпадений</p>
+        {% endfor %}
+    </div>
+
+
+
+    <div class="category-filter">
+        <a href="" class="filter-pill filter-pill-active">Все категории</a>
+        {% for category in categories %}
+            <a href="" class="filter-pill">{{ category.name }}</a>
+        {% endfor %}
+    </div>
+
+</section>
+
+<section class="latest-section">
+    <div class="section-header">
+        <h2>Последние объявления</h2>
+    </div>
+
+    <div class="ads-grid">
+        {% for ad in posts %}
+            <div class="ad-card">
+                {% if ad.image %}
+                    <img src="{{ ad.image }}" alt="{{ ad.name }}" class="ad-card-image">
+                {% else %}
+                    <div class="ad-card-image ad-card-image-placeholder">Нет фото</div>
+                {% endif %}
+                <div class="ad-card-body">
+                    <h3 class="ad-card-title">{{ ad.name }}</h3>
+                    <p class="ad-card-price">{{ ad.price }} ₽</p>
+                    <p class="ad-card-city">{{ ad.city }}</p>
+                    <p class="ad-card-category">{{ ad.category.name }}</p>
+                    <p class="ad-card-author">Автор: {{ ad.athour }}</p>
+                </div>
+                <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
+                    {% csrf_token %}
+                    <button name="one_post" value="{{ ad.id }}" type="submit" class="btn-small btn-view">
+                        Посмотреть объявление
+                    </button>
+                </form>
+            </div>
+        {% empty %}
+            <p class="empty-state">Пока нет ни одного объявления. Будь первым — размести своё!</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

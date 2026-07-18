@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет — StudentHub{% endblock %}
+
+{% block content %}
+
+<section class="profile-header">
+    <div>
+        <h1>Личный кабинет</h1>
+        <p class="profile-subtitle">
+            {% if user.is_authenticated %}
+                Вы вошли как <strong>{{ user.username }}</strong>
+            {% else %}
+                Вы вошли как <strong>Имя пользователя</strong>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'create_post' %}" class="btn btn-secondary">+ Создать объявление</a>
+        <a href="{% url 'logoute' %}" class="btn btn-secondary">Выйти</a>
+    </div>
+</section>
+
+<section class="latest-section">
+    <div class="section-header">
+        <h2>Мои объявления</h2>
+    </div>
+
+    <div class="ads-grid">
+        {% for ad in my_posts %}
+            <div class="ad-card ad-card-owned">
+                <a href="">
+                    {% if ad.image %}
+                        <img src="{{ ad.image }}" alt="{{ ad.name }}" class="ad-card-image">
+                    {% else %}
+                        <div class="ad-card-image ad-card-image-placeholder">Нет фото</div>
+                    {% endif %}
+                    <div class="ad-card-body">
+                        <h3 class="ad-card-title">{{ ad.name }}</h3>
+                        <p class="ad-card-price">{{ ad.price }} ₽</p>
+                        <p class="ad-card-city">{{ ad.city }}</p>
+                        <span class="ad-card-status">{{ ad.status }}</span>
+                    </div>
+                </a>
+                <div class="ad-card-owner-actions">
+                    <form action="{% url 'edit_post' ad.id %}" method="POST" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-edit">Редактировать</button>
+                    </form>
+                    <form action="{% url 'delete_post' %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" name="to_delete" value="{{the_one_post.id}}" class="btn-small btn-delete">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
