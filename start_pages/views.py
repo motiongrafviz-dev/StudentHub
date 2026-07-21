@@ -3,11 +3,84 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
 from .forms import LoginInputs,Searched_posts
 from client_main_page.views import index_main
-from client_main_page.models import Advertisement
+from client_main_page.models import Advertisement,Category,Pagination
+
 def index(request):
+    count = 0
+    posts = Advertisement.objects.all()[0:3]
+    categorys = Category.objects.all()
     searched_posts = Searched_posts(request.POST)
-    posts = Advertisement.objects.all()
-    return render(request, "app_start/index.html", {"posts":posts, "searched_posts":searched_posts})
+    my_pagination = Pagination.objects.filter(name=request.user.username)
+    if not my_pagination:
+        Pagination.objects.create(name=request.user.username,post_count=0,post_lenght=3,count=0)
+    minus = request.POST.get("minus")
+    plus = request.POST.get("Plus")
+
+
+
+    for i in my_pagination:
+        if minus and i.count != 0:
+            print("minus")
+            i.post_count -= 3
+            i.post_lenght -= 3
+            i.count -= int(minus)
+        if plus:
+            print("plus")
+            i.post_count += 3
+            i.post_lenght += 3
+            i.count += int(plus)
+        count = i.count
+        i.save()
+
+        print(i.post_count, i.post_lenght)
+        posts = Advertisement.objects.all()[i.post_count:i.post_lenght]
+        print(posts)
+
+    return render(request, "app_start/index.html", {"posts":posts, "searched_posts":searched_posts, "categorys":categorys, "count":count})
+
+
+def sort_by_date(request):
+    count = 0
+    posts = Advertisement.objects.all()[0:3]
+    the_post = Advertisement.objects.all().order_by("date_of_post")
+    categorys = Category.objects.all()
+    searched_posts = Searched_posts(request.POST)
+    my_pagination = Pagination.objects.filter(name=request.user.username)
+    for i in my_pagination:
+        count = i.count
+
+    return render(request, "app_start/index.html", {
+        "the_post":the_post,
+        "searched_posts":searched_posts,
+        "categorys":categorys,
+        "count":count,
+        "posts":posts,
+            })
+
+
+
+def sort_by_price(request):
+    count = 0
+    posts = Advertisement.objects.all()[0:3]
+    the_post = Advertisement.objects.all().order_by("price")
+    categorys = Category.objects.all()
+    searched_posts = Searched_posts(request.POST)
+    my_pagination = Pagination.objects.filter(name=request.user.username)
+    for i in my_pagination:
+        count = i.count
+
+    return render(request, "app_start/index.html", {
+        "the_post":the_post,
+        "searched_posts":searched_posts,
+        "categorys":categorys,
+        "count":count,
+        "posts":posts,
+            })
+
+
+
+
+
 
 
 def registere(request):
@@ -73,9 +146,6 @@ def logine(request):
 
 
 
-def logoute(request):
-    logout(request)
-    return redirect("index")
 
 
 
@@ -100,4 +170,19 @@ def sort_posts(request):
                     the_post = Advertisement.objects.filter(name=i.name)
     return render(request, "app_start/index.html",{"posts":posts, "searched_posts":searched_posts, "the_post":the_post})
 
+
+
+def sort_by_category(request):
+    categorys = Category.objects.all()
+    searched_posts = Searched_posts(request.GET)
+    posts = Advertisement.objects.all()
+    name_of_category = request.POST.get("name_of_category")
+    the_posts_on_category = Advertisement.objects.filter(category__name_of_category=name_of_category)
+
+    return render(request, "app_start/index.html",{
+    "posts":posts,
+    "searched_posts":searched_posts,
+    "categorys":categorys,
+    "the_posts_on_category":the_posts_on_category
+    })
 

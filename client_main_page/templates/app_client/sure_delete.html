@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление объявления — StudentHub{% endblock %}
+
+{% block content %}
+
+<div class="confirm-page">
+
+    <div class="confirm-icon confirm-icon-danger">!</div>
+
+    <h1>Удалить объявление?</h1>
+
+    <p class="confirm-text">
+        Вы уверены, что хотите удалить объявление
+        <strong>«{{ ad.name }}»</strong>?
+        Это действие необратимо — восстановить объявление будет невозможно.
+    </p>
+
+    <div class="confirm-preview">
+        {% if ad.image %}
+            <img src="{{ ad.image }}" alt="{{ ad.name }}" class="confirm-preview-image">
+        {% else %}
+            <div class="confirm-preview-image confirm-preview-placeholder">Нет фото</div>
+        {% endif %}
+        <div class="confirm-preview-body">
+            <p class="confirm-preview-title">{{ ad.name }}</p>
+            <p class="confirm-preview-price">{{ ad.price }} ₽</p>
+            <p class="confirm-preview-city">{{ ad.city }}</p>
+        </div>
+    </div>
+
+    <form action="{% url 'sure_delete_post' 'yes' %}" method="post" class="confirm-actions">
+        {% csrf_token %}
+        <a href="{% url 'index_main' %}" class="btn btn-secondary">Отмена</a>
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+    </form>
+
+</div>
+
+{% endblock %}

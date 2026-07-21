@@ -16,3 +16,14 @@ class Advertisement(models.Model):
     contac_information = models.SmallIntegerField()
     status = models.BooleanField()
     date_of_post = models.DateTimeField(auto_now_add=True)
+
+
+class SureTo(models.Model):
+    sure_delete_post = models.IntegerField()
+
+class Pagination(models.Model):
+    name = models.CharField(max_length=100)
+    post_count = models.IntegerField()
+    post_lenght = models.IntegerField()
+    count = models.DecimalField(max_digits=5, decimal_places=2)
+

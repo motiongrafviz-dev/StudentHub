@@ -17,20 +17,51 @@
 
 <section class="search-filter-section">
 
-    <form action="{% url 'sort_posts' %}" method="GET" class="search-form">
-        {% csrf_token %}
+    <div class="search-toolbar">
 
-        {% for field in searched_posts %}
-            <div class="form-group">
-                {{ field.label_tag }}
-                {{ field }}
-            </div>
-        {% endfor %}
+        <form action="{% url 'sort_posts' %}" method="GET" class="search-form">
+            {% csrf_token %}
 
-        <label for="id_the_post" class="visually-hidden">Поиск объявлений</label>
-        <button type="submit" class="btn btn-primary search-btn">Найти</button>
-    </form>
+            {% for field in searched_posts %}
+                <div class="form-group form-group-inline">
+                    {{ field.label_tag }}
+                    {{ field }}
+                </div>
+            {% endfor %}
 
+            <label for="id_the_post" class="visually-hidden">Поиск объявлений</label>
+            <button type="submit" class="btn btn-primary search-btn">Найти</button>
+        </form>
+
+        <div class="category-filter">
+            <a href="" class="filter-pill filter-pill-active">Все категории</a>
+            {% for category in categorys %}
+                <form method="POST" action="{% url 'sort_by_category' %}" class="category-pill-form">
+                    {% csrf_token %}
+                    <button name="name_of_category" value="{{ category.name_of_category }}" type="submit" class="filter-pill filter-pill-btn">
+                        {{ category.name_of_category }}
+                    </button>
+                </form>
+            {% endfor %}
+            <form method="POST" action="{% url 'sort_by_date' %}" class="category-pill-form">
+                {% csrf_token %}
+                <button type="submit" class="filter-pill filter-pill-btn">
+                    сортировать по дате
+                </button>
+            </form>
+            <form method="POST" action="{% url 'sort_by_price' %}" class="category-pill-form">
+                {% csrf_token %}
+                <button type="submit" class="filter-pill filter-pill-btn">
+                    сортировать по ценам
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="section-header">
+        <h2>Результаты поиска</h2>
+    </div>
 
     <div class="ads-grid">
         {% for ad in the_post %}
@@ -59,14 +90,36 @@
         {% endfor %}
     </div>
 
+    {% if the_posts_on_category %}
+        <div class="section-header">
+            <h2>Объявления по категории</h2>
+        </div>
 
-
-    <div class="category-filter">
-        <a href="" class="filter-pill filter-pill-active">Все категории</a>
-        {% for category in categories %}
-            <a href="" class="filter-pill">{{ category.name }}</a>
-        {% endfor %}
-    </div>
+        <div class="ads-grid">
+            {% for i in the_posts_on_category %}
+                <div class="ad-card">
+                    {% if i.image %}
+                        <img src="{{ i.image }}" alt="{{ i.name }}" class="ad-card-image">
+                    {% else %}
+                        <div class="ad-card-image ad-card-image-placeholder">Нет фото</div>
+                    {% endif %}
+                    <div class="ad-card-body">
+                        <h3 class="ad-card-title">{{ i.name }}</h3>
+                        <p class="ad-card-price">{{ i.price }} ₽</p>
+                        <p class="ad-card-city">{{ i.city }}</p>
+                        <p class="ad-card-category">{{ i.category.name }}</p>
+                        <p class="ad-card-author">Автор: {{ i.athour }}</p>
+                    </div>
+                    <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
+                        {% csrf_token %}
+                        <button name="one_post" value="{{ i.id }}" type="submit" class="btn-small btn-view">
+                            Посмотреть объявление
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 
 </section>
 
@@ -101,6 +154,17 @@
             <p class="empty-state">Пока нет ни одного объявления. Будь первым — размести своё!</p>
         {% endfor %}
     </div>
+
+<div class="pagination">
+
+    <form action="{% url 'index' %}" method="POST" style="display:inline;">
+        {% csrf_token %}
+        <button name="minus" value="1" type="submit" class="pagination-arrow">←</button>
+        <span class="pagination-current">{{count}}</span>
+        <button name="Plus" value="1" type="submit" class="pagination-arrow">→</button>
+    </form>
+
+</div>
 </section>
 
 {% endblock %}

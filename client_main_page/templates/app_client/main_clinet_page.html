@@ -50,7 +50,7 @@
                     </form>
                     <form action="{% url 'delete_post' %}" method="post" class="inline-form">
                         {% csrf_token %}
-                        <button type="submit" name="to_delete" value="{{the_one_post.id}}" class="btn-small btn-delete">Удалить</button>
+                        <button type="submit" name="to_delete" value="{{ ad.id }}" class="btn-small btn-delete">Удалить</button>
                     </form>
                 </div>
             </div>

@@ -696,3 +696,493 @@ body {
     padding: 10px 22px;
     white-space: nowrap;
 }
+
+/* Category filter buttons (each wrapped in its own <form>) styled as pills */
+.category-pill-form {
+    display: inline-block;
+}
+
+.filter-pill-btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filter-pill-btn:hover {
+    border-color: #3452ff;
+    color: #3452ff;
+}
+
+/* Confirmation pages (delete / logout) */
+.confirm-page {
+    max-width: 440px;
+    margin: 60px auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.confirm-icon {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.confirm-icon-danger {
+    background-color: #fdeaea;
+    color: #d64545;
+}
+
+.confirm-icon-neutral {
+    background-color: #eef1ff;
+    color: #3452ff;
+}
+
+.confirm-page h1 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+}
+
+.confirm-text {
+    color: #5c5f6b;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.confirm-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    background-color: #f5f6fa;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 24px;
+}
+
+.confirm-preview-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #eef1ff;
+}
+
+.confirm-preview-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #a3a6b3;
+    text-align: center;
+}
+
+.confirm-preview-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.confirm-preview-price {
+    color: #3452ff;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.confirm-preview-city {
+    font-size: 0.85rem;
+    color: #8a8d99;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.confirm-actions .btn {
+    width: 100%;
+}
+
+.btn-danger {
+    background-color: #d64545;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #b93636;
+}
+
+/* ============================================= */
+/* Advertisement detail page                      */
+/* ============================================= */
+.back-link {
+    display: inline-block;
+    margin: 24px 0 16px;
+    color: #3452ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.detail-page {
+    background-color: #ffffff;
+    border: 1px solid #e2e4e8;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 60px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 720px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-image-wrap {
+    width: 100%;
+}
+
+.detail-image {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 10px;
+    background-color: #eef1ff;
+    display: block;
+}
+
+.detail-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a3a6b3;
+    font-size: 1rem;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.detail-title {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.detail-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #3452ff;
+    margin-bottom: 20px;
+}
+
+.detail-meta {
+    list-style: none;
+    margin-bottom: 24px;
+}
+
+.detail-meta li {
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f1f4;
+    font-size: 0.95rem;
+}
+
+.meta-label {
+    color: #8a8d99;
+    margin-right: 6px;
+}
+
+.detail-owner-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.detail-owner-actions .btn-small {
+    flex: none;
+    padding: 10px 18px;
+}
+
+.detail-description {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #f0f1f4;
+}
+
+.detail-description h2 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.detail-description p {
+    color: #444752;
+    white-space: pre-line;
+}
+
+/* ============================================= */
+/* Search & category filter section (index page)  */
+/* ============================================= */
+.search-filter-section {
+    margin: 30px 0;
+}
+
+.search-toolbar {
+    background-color: #ffffff;
+    border: 1px solid #e2e4e8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.search-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    max-width: 480px;
+    margin: 0 auto 16px;
+}
+
+.form-group-inline {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.search-btn {
+    width: auto;
+    padding: 10px 22px;
+    white-space: nowrap;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.filter-pill {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    border: 1px solid #ccced6;
+    color: #2d2d2d;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.filter-pill:hover {
+    border-color: #3452ff;
+    color: #3452ff;
+}
+
+.filter-pill-active {
+    background-color: #3452ff;
+    border-color: #3452ff;
+    color: #ffffff;
+}
+
+/* Category filter buttons (each wrapped in its own <form>) styled as pills */
+.category-pill-form {
+    display: inline-block;
+}
+
+.filter-pill-btn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.filter-pill-btn:hover {
+    border-color: #3452ff;
+    color: #3452ff;
+}
+
+/* Ad card "view" form/button (POST button instead of <a>) */
+.ad-card-form {
+    padding: 0 14px 14px;
+}
+
+.btn-view {
+    width: 100%;
+    background-color: #eef1ff;
+    color: #3452ff;
+}
+
+.btn-view:hover {
+    background-color: #dde3ff;
+}
+
+/* ============================================= */
+/* Confirmation pages (delete / logout)            */
+/* ============================================= */
+.confirm-page {
+    max-width: 440px;
+    margin: 60px auto;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.confirm-icon {
+    width: 56px;
+    height: 56px;
+    line-height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 18px;
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.confirm-icon-danger {
+    background-color: #fdeaea;
+    color: #d64545;
+}
+
+.confirm-icon-neutral {
+    background-color: #eef1ff;
+    color: #3452ff;
+}
+
+.confirm-page h1 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+}
+
+.confirm-text {
+    color: #5c5f6b;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.confirm-preview {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    background-color: #f5f6fa;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 24px;
+}
+
+.confirm-preview-image {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #eef1ff;
+}
+
+.confirm-preview-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: #a3a6b3;
+    text-align: center;
+}
+
+.confirm-preview-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.confirm-preview-price {
+    color: #3452ff;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.confirm-preview-city {
+    font-size: 0.85rem;
+    color: #8a8d99;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.confirm-actions .btn {
+    width: 100%;
+}
+
+.btn-danger {
+    background-color: #d64545;
+    color: #ffffff;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #b93636;
+}
+
+/* Pagination arrows */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.pagination-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 1px solid #ccced6;
+    color: #2d2d2d;
+    text-decoration: none;
+    font-size: 1.1rem;
+}
+
+.pagination-arrow:hover {
+    border-color: #3452ff;
+    color: #3452ff;
+}
+
+.pagination-arrow-disabled {
+    color: #c5c7d1;
+    pointer-events: none;
+    cursor: default;
+}
+
+.pagination-current {
+    font-weight: 600;
+    color: #2d2d2d;
+    min-width: 20px;
+    text-align: center;
+}

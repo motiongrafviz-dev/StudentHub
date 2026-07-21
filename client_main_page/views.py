@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from .forms import AdvertisementForm
+from django.contrib.auth import logout
 from .models import *
 
 
@@ -9,16 +10,48 @@ from .models import *
 def index_main(request):
     posts = Advertisement.objects.all()
     my_posts = Advertisement.objects.filter(athour=request.user.username)
+    
     return render(request, "app_client/main_clinet_page.html", {"posts":posts,"my_posts":my_posts})
 
+
+def logoute(request):
+    return redirect("sure_logoute", answer="no")
+
+
+def sure_logoute(request, answer):
+    posts = Advertisement.objects.all()
+    my_posts = Advertisement.objects.filter(athour=request.user.username)
+    if answer == "yes":
+        logout(request)
+        return redirect("index")
+    return render(request, "app_client/sure_logout.html", {"posts":posts,"my_posts":my_posts})
 
 
 def delete_post(request):
     posts = Advertisement.objects.all()
     my_posts = Advertisement.objects.filter(athour=request.user.username)
     to_delete = request.POST.get("to_delete")
-    Advertisement.objects.filter(id=to_delete).delete()
-    return render(request, "app_client/main_clinet_page.html", {"posts":posts,"my_posts":my_posts})
+    print(to_delete)
+    SureTo.objects.create(sure_delete_post=int(to_delete))
+    return render(request, "app_client/sure_delete.html", {"posts":posts,"my_posts":my_posts})
+
+def sure_delete_post(request, answer):
+    the_delete_post = ""
+    
+    my_posts = Advertisement.objects.filter(athour=request.user.username)
+    sure_to = SureTo.objects.all()
+    posts = Advertisement.objects.all()
+    
+    for i in sure_to:
+        the_delete_post = Advertisement.objects.filter(id=i.sure_delete_post)
+        if answer == "yes":
+            Advertisement.objects.filter(id=i.sure_delete_post).delete()
+            SureTo.objects.filter(sure_delete_post=int(i.sure_delete_post)).delete()
+            return redirect("main_clinet_page")
+        else:
+            SureTo.objects.filter(sure_delete_post=i.sure_delete_post).delete()
+            return redirect("main_clinet_page")
+    return render(request, "app_client/main_clinet_page.html", {"posts":posts,"the_delete_post":the_delete_post,"my_posts":my_posts})
 
 
 
