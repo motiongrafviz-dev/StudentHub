@@ -12,6 +12,8 @@ urlpatterns = [
     path("sort_by_price/", sort_by_price, name="sort_by_price"),  
     path("add_to_enumerative/<str:name_of_post>/", add_to_enumerative, name="add_to_enumerative"),
     path("delete_enumerative/<str:name_of_post>/", delete_enumerative, name="delete_enumerative"),
+    path("comment/", comment, name="comment"),
+
 
 
 

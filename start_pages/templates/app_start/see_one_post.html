@@ -19,9 +19,18 @@
         </div>
 
         <div class="detail-info">
-            <span class="status-badge {% if the_one_post.status %}status-active{% else %}status-inactive{% endif %}">
-                {% if the_one_post.status %}Активно{% else %}Снято с публикации{% endif %}
-            </span>
+
+            <div class="detail-badges">
+                <span class="status-badge {% if the_one_post.status %}status-active{% else %}status-inactive{% endif %}">
+                    {% if the_one_post.status %}Активно{% else %}Снято с публикации{% endif %}
+                </span>
+
+                <span class="views-badge" title="Количество просмотров">
+                    {% for i in count_views %}
+                        👁 {{ i.views }} просмотров
+                    {% endfor %}
+                </span>
+            </div>
 
             <h1 class="detail-title">{{ the_one_post.name }}</h1>
 
@@ -40,9 +49,12 @@
                 <div class="detail-owner-actions">
                     <form action="{% url 'add_to_enumerative' the_one_post.name %}" method="post" class="inline-form">
                         {% csrf_token %}
-                        <button type="submit" class="btn-small btn-edit">Добавить в Избраное</button>
+                        <button type="submit" class="btn-small btn-edit">★ Добавить в избранное</button>
                     </form>
-
+                    <form action="{% url 'comment' %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button name="comment_page" value="{{ the_one_post.id }}" type="submit" class="btn-small btn-edit">💬 Написать комментарий</button>
+                    </form>
                 </div>
             {% endif %}
 
@@ -51,11 +63,11 @@
                 <div class="detail-owner-actions">
                     <form action="{% url 'edit_post' the_one_post.id %}" method="post" class="inline-form">
                         {% csrf_token %}
-                        <button type="submit" name="to_delete" value="{{the_one_post.id}}" class="btn-small btn-edit">Редактировать</button>
+                        <button type="submit" name="to_delete" value="{{ the_one_post.id }}" class="btn-small btn-edit">Редактировать</button>
                     </form>
                     <form action="{% url 'delete_post' %}" method="post" class="inline-form">
                         {% csrf_token %}
-                        <button type="submit" name="to_delete" value="{{the_one_post.id}}" class="btn-small btn-delete">Удалить</button>
+                        <button type="submit" name="to_delete" value="{{ the_one_post.id }}" class="btn-small btn-delete">Удалить</button>
                     </form>
                 </div>
             {% endif %}
@@ -68,6 +80,32 @@
         <p>{{ the_one_post.description }}</p>
     </div>
 
+    <div class="detail-comments-preview">
+        <div class="section-header">
+            <h2>Комментарии</h2>
+        </div>
+
+        <div class="comments-list">
+            {% for comment in comments|slice:":3" %}
+                {% for text, author in comment.comment.items %}
+                    <div class="comment-card">
+                        <div class="comment-card-header">
+                            <div class="comment-avatar">{{ author|slice:":1"|upper }}</div>
+                            <div class="comment-header-text">
+                                <strong class="comment-author">{{ author }}</strong>
+                                <span class="comment-date">{{ comment.created_at_comment }}</span>
+                            </div>
+                        </div>
+                        <p class="comment-text">{{ text }}</p>
+                    </div>
+                {% endfor %}
+            {% empty %}
+                <p class="empty-state">Пока нет ни одного комментария. Будьте первым!</p>
+            {% endfor %}
+        </div>
+    </div>
+
 </div>
+
 
 {% endblock %}

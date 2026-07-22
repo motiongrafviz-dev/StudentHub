@@ -1,9 +1,10 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
-from .forms import LoginInputs,Searched_posts
+from .forms import LoginInputs,Searched_posts,CommentsFrom
 from client_main_page.views import index_main
 from client_main_page.models import Advertisement,Category,Pagination,Enumerative
+from .models import *
 
 
 def index(request):
@@ -49,16 +50,6 @@ def index(request):
         print(posts)
 
     return render(request, "app_start/index.html", {"posts":posts, "searched_posts":searched_posts, "categorys":categorys, "count":count, "list_of_my_etnumerative": list_of_my_etnumerative, "my_etnumerative":my_etnumerative})
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -109,13 +100,11 @@ def sort_by_price(request):
 
 def registere(request):
     message = ""
-    print("first")
+
     login_inputs = LoginInputs(request.POST)
     if request.method == "POST":
-        print("second")
         login_inputs = LoginInputs(request.POST)
         if login_inputs.is_valid():
-            print("third")
             username = login_inputs.cleaned_data["username"]
             email = login_inputs.cleaned_data["email"]
             password = login_inputs.cleaned_data["password"]
@@ -123,7 +112,6 @@ def registere(request):
             
             if User.objects.filter(username=username):
                 message = "there is user with same username please change it."
-                print(message)
                 return redirect("register")
                 
             else:
@@ -142,13 +130,11 @@ def registere(request):
 
 def logine(request):
     message = ""
-    print("first")
+
     login_inputs = LoginInputs(request.POST)
     if request.method == "POST":
-        print("second")
         login_inputs = LoginInputs(request.POST)
         if login_inputs.is_valid():
-            print("third")
             username = login_inputs.cleaned_data["username"]
             password = login_inputs.cleaned_data["password"]
             email = login_inputs.cleaned_data["email"]
@@ -170,9 +156,40 @@ def logine(request):
     return render(request, "app_start/login.html", {"message":message, "login_inputs":login_inputs})
 
 
+def comment(request):
+    my_comments = ""
+    the_id_of_post = request.POST.get("comment_page")
+    the_one_post = Advertisement.objects.filter(id=the_id_of_post).first()
+    comments = Comments.objects.filter(post_name=the_one_post.name)
 
+    comments_form = CommentsFrom(request.POST)
+    if request.method == "POST":
+        comments_form = CommentsFrom(request.POST)
+        if comments_form.is_valid():
 
-
+            the_text_of_comment = comments_form.cleaned_data["the_text_of_comment"]
+            if not comments:
+                Comments.objects.create(post_name=the_one_post.name, comment={})
+            
+            for i in comments:
+                if not i.comment:
+                    i.comment[the_text_of_comment] = request.user.username
+                    i.save()
+                    return render(request, "app_start/Comments.html", {
+                    "the_one_post":the_one_post,
+                    "comments_form":comments_form,
+                        "my_comments":my_comments})
+                for ie,v in i.comment.items():
+                    if not the_text_of_comment in ie:
+                        i.comment[the_text_of_comment] = request.user.username
+                        i.save()
+                    my_comments = Comments.objects.filter(comment__has_key=v)
+                    
+    
+    return render(request, "app_start/Comments.html", {
+    "the_one_post":the_one_post,
+    "comments_form":comments_form,
+        "my_comments":my_comments})
 
 
 
@@ -183,7 +200,17 @@ def post_details(request, slug):
     the_id_of_post = request.POST.get("one_post")
     the_one_post = Advertisement.objects.filter(id=the_id_of_post).first()
     if_yours_post = Advertisement.objects.filter(id=the_id_of_post, athour=request.user.username).first()
-    return render(request, "app_start/see_one_post.html", {"the_one_post":the_one_post, "if_yours_post":if_yours_post, "post":post})
+    count_views = CountViews.objects.filter(posts_name=the_one_post.name)
+    comments = Comments.objects.filter(post_name=the_one_post.name)
+    if not count_views:
+        CountViews.objects.create(views=1, posts_name=the_one_post.name)
+    
+    for i in count_views:
+        i.views += 1
+        i.save()
+
+
+    return render(request, "app_start/see_one_post.html", {"the_one_post":the_one_post, "if_yours_post":if_yours_post, "post":post, "comments":comments, "count_views":count_views})
 
 
 

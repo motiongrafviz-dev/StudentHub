@@ -13,6 +13,16 @@ class Searched_posts(forms.Form):
     the_post = forms.CharField(max_length=100, label="Поиск объявлений", required=False)
 
 
+class CommentsFrom(forms.Form):
+    the_text_of_comment = forms.CharField(
+    widget=forms.Textarea(attrs={
+    "rows": 5,
+    "cols": 40,
+    "placeholder": "Введите описание...",}),
+    max_length=100,
+    )
+
+
 
 
 

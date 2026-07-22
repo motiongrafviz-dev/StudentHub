@@ -16,7 +16,7 @@ def index_main(request):
     for i in my_etnumerative:
         for ie in i.enumerative:
             list_of_my_etnumerative.append(ie)
-    print(list_of_my_etnumerative)
+
     return render(request, "app_client/main_clinet_page.html", {
         "posts":posts,
         "my_posts":my_posts,
@@ -43,8 +43,9 @@ def delete_post(request):
     posts = Advertisement.objects.all()
     my_posts = Advertisement.objects.filter(athour=request.user.username)
     to_delete = request.POST.get("to_delete")
-    print(to_delete)
+
     SureTo.objects.create(sure_delete_post=int(to_delete))
+
     return render(request, "app_client/sure_delete.html", {"posts":posts,"my_posts":my_posts})
 
 def sure_delete_post(request, answer):
@@ -118,7 +119,6 @@ def edit_post(request, ide):
     if request.method == "POST":
         advertisementform = AdvertisementForm(request.POST)
         if advertisementform.is_valid() and the_game_to_edit:
-            print(the_game_to_edit.status)
             the_game_to_edit.name = advertisementform.cleaned_data["name"]
             the_game_to_edit.slug = advertisementform.cleaned_data["slug"]
             the_game_to_edit.description = advertisementform.cleaned_data["description"]
