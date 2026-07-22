@@ -34,6 +34,19 @@
                 <li><span class="meta-label">Телефон:</span> {{ the_one_post.contac_information }}</li>
                 <li><span class="meta-label">Дата публикации:</span> {{ the_one_post.date_of_post }}</li>
             </ul>
+
+
+            {% if user.is_authenticated %}
+                <div class="detail-owner-actions">
+                    <form action="{% url 'add_to_enumerative' the_one_post.name %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-edit">Добавить в Избраное</button>
+                    </form>
+
+                </div>
+            {% endif %}
+
+
             {% if if_yours_post %}
                 <div class="detail-owner-actions">
                     <form action="{% url 'edit_post' the_one_post.id %}" method="post" class="inline-form">

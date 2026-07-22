@@ -7,6 +7,7 @@ class Category(models.Model):
 
 class Advertisement(models.Model):
     name = models.CharField(max_length=100)
+    slug = models.SlugField(unique=True)
     description = models.TextField(max_length=400)
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     athour = models.CharField(max_length=100)
@@ -27,3 +28,8 @@ class Pagination(models.Model):
     post_lenght = models.IntegerField()
     count = models.DecimalField(max_digits=5, decimal_places=2)
 
+
+class Enumerative(models.Model):
+    name = models.CharField()
+    enumerative = models.JSONField()
+    

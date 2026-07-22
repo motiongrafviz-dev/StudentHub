@@ -17,6 +17,7 @@ class AdvertisementForm(forms.ModelForm):
 
         fields = [
             "name",
+            'slug',
             "description",
             "category",
             "price",

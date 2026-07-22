@@ -78,12 +78,7 @@
                     <p class="ad-card-category">{{ ad.category.name }}</p>
                     <p class="ad-card-author">Автор: {{ ad.athour }}</p>
                 </div>
-                <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
-                    {% csrf_token %}
-                    <button name="one_post" value="{{ ad.id }}" type="submit" class="btn-small btn-view">
-                        Посмотреть объявление
-                    </button>
-                </form>
+
             </div>
         {% empty %}
             <p class="empty-state">Не нашло совпадений</p>
@@ -110,12 +105,7 @@
                         <p class="ad-card-category">{{ i.category.name }}</p>
                         <p class="ad-card-author">Автор: {{ i.athour }}</p>
                     </div>
-                    <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
-                        {% csrf_token %}
-                        <button name="one_post" value="{{ i.id }}" type="submit" class="btn-small btn-view">
-                            Посмотреть объявление
-                        </button>
-                    </form>
+
                 </div>
             {% endfor %}
         </div>
@@ -125,7 +115,41 @@
 
 <section class="latest-section">
     <div class="section-header">
-        <h2>Последние объявления</h2>
+        <h2>Мои избранные</h2>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="ads-grid">
+            {% for i in list_of_my_etnumerative %}
+                <div class="ad-card">
+                    {% if i.image %}
+                        <img src="{{ i.image }}" alt="{{ i.name }}" class="ad-card-image">
+                    {% else %}
+                        <div class="ad-card-image ad-card-image-placeholder">Нет фото</div>
+                    {% endif %}
+                    <div class="ad-card-body">
+                        <h3 class="ad-card-title">{{ i.name }}</h3>
+                        <p class="ad-card-price">{{ i.price }} ₽</p>
+                        <p class="ad-card-city">{{ i.city }}</p>
+                        <p class="ad-card-category">{{ i.category.name }}</p>
+                        <p class="ad-card-author">Автор: {{ i.athour }}</p>
+                    </div>
+                    <form action="{% url 'delete_enumerative' i.name %}" method="POST" class="ad-card-form">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small btn-favorite btn-favorite-active">★ Убрать из избранного</button>
+                    </form>
+                </div>
+            {% empty %}
+                <p class="empty-state">У вас пока нет избранных объявлений.</p>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">Войдите, чтобы видеть избранные объявления.</p>
+    {% endif %}
+</section>
+<section class="latest-section">
+    <div class="section-header">
+        <h2>Все объявления</h2>
     </div>
 
     <div class="ads-grid">
@@ -143,7 +167,7 @@
                     <p class="ad-card-category">{{ ad.category.name }}</p>
                     <p class="ad-card-author">Автор: {{ ad.athour }}</p>
                 </div>
-                <form action="{% url 'post_details' %}" class="ad-card-form" method="POST">
+                <form action="{% url 'post_details' ad.slug %}" class="ad-card-form" method="POST">
                     {% csrf_token %}
                     <button name="one_post" value="{{ ad.id }}" type="submit" class="btn-small btn-view">
                         Посмотреть объявление
@@ -154,6 +178,7 @@
             <p class="empty-state">Пока нет ни одного объявления. Будь первым — размести своё!</p>
         {% endfor %}
     </div>
+</section>
 
 <div class="pagination">
 
@@ -165,6 +190,6 @@
     </form>
 
 </div>
-</section>
+
 
 {% endblock %}

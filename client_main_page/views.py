@@ -2,16 +2,28 @@ from django.shortcuts import render,redirect
 from .forms import AdvertisementForm
 from django.contrib.auth import logout
 from .models import *
-
+from django.utils.text import slugify
 
 
 
 
 def index_main(request):
+    list_of_my_etnumerative = []
+    enumerative = Enumerative.objects.all()
+    my_etnumerative = Enumerative.objects.filter(name=request.user.username)
     posts = Advertisement.objects.all()
     my_posts = Advertisement.objects.filter(athour=request.user.username)
-    
-    return render(request, "app_client/main_clinet_page.html", {"posts":posts,"my_posts":my_posts})
+    for i in my_etnumerative:
+        for ie in i.enumerative:
+            list_of_my_etnumerative.append(ie)
+    print(list_of_my_etnumerative)
+    return render(request, "app_client/main_clinet_page.html", {
+        "posts":posts,
+        "my_posts":my_posts,
+        "enumerative":enumerative,
+        "my_etnumerative":my_etnumerative,
+        "list_of_my_etnumerative":list_of_my_etnumerative
+        })
 
 
 def logoute(request):
@@ -65,6 +77,7 @@ def create_post(request):
         advertisementform = AdvertisementForm(request.POST)
         if advertisementform.is_valid():
             name = advertisementform.cleaned_data["name"]
+            slug = advertisementform.cleaned_data["slug"]
             description = advertisementform.cleaned_data["description"]
             category = advertisementform.cleaned_data["category"]
             price = advertisementform.cleaned_data["price"]
@@ -79,6 +92,7 @@ def create_post(request):
                     return render(request, "app_client/create_page.html", {"advertisementform":advertisementform})
             Advertisement.objects.create(
                 name=name,
+                slug=slug,
                 description=description,
                 category=category,
                 athour=request.user.username,
@@ -106,6 +120,7 @@ def edit_post(request, ide):
         if advertisementform.is_valid() and the_game_to_edit:
             print(the_game_to_edit.status)
             the_game_to_edit.name = advertisementform.cleaned_data["name"]
+            the_game_to_edit.slug = advertisementform.cleaned_data["slug"]
             the_game_to_edit.description = advertisementform.cleaned_data["description"]
             the_game_to_edit.category = advertisementform.cleaned_data["category"]
             the_game_to_edit.price = advertisementform.cleaned_data["price"]

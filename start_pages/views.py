@@ -1,16 +1,28 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.models import User
 from .forms import LoginInputs,Searched_posts
 from client_main_page.views import index_main
-from client_main_page.models import Advertisement,Category,Pagination
+from client_main_page.models import Advertisement,Category,Pagination,Enumerative
+
 
 def index(request):
     count = 0
+    list_of_my_etnumerative = []
+    
     posts = Advertisement.objects.all()[0:3]
     categorys = Category.objects.all()
     searched_posts = Searched_posts(request.POST)
     my_pagination = Pagination.objects.filter(name=request.user.username)
+
+    enumerative = Enumerative.objects.all()
+    my_etnumerative = Enumerative.objects.filter(name=request.user.username)
+    for i in my_etnumerative:
+        for ie in i.enumerative:
+            list_of_my_etnumerative.append(ie)
+
+    list_of_my_etnumerative = Advertisement.objects.filter(name__in=list_of_my_etnumerative)
+    print(list_of_my_etnumerative)
     if not my_pagination:
         Pagination.objects.create(name=request.user.username,post_count=0,post_lenght=3,count=0)
     minus = request.POST.get("minus")
@@ -36,7 +48,19 @@ def index(request):
         posts = Advertisement.objects.all()[i.post_count:i.post_lenght]
         print(posts)
 
-    return render(request, "app_start/index.html", {"posts":posts, "searched_posts":searched_posts, "categorys":categorys, "count":count})
+    return render(request, "app_start/index.html", {"posts":posts, "searched_posts":searched_posts, "categorys":categorys, "count":count, "list_of_my_etnumerative": list_of_my_etnumerative, "my_etnumerative":my_etnumerative})
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def sort_by_date(request):
@@ -97,19 +121,20 @@ def registere(request):
             password = login_inputs.cleaned_data["password"]
 
             
-            if User.objects.filter(username=request.user.username):
+            if User.objects.filter(username=username):
                 message = "there is user with same username please change it."
                 print(message)
                 return redirect("register")
                 
             else:
                 print(username)
-                User.objects.create_user(
-                username=username,
-                email=email,
-                password=password,
+                user = User.objects.create_user(
+                    username=username,
+                    email=email,
+                    password=password,
                 )
-                login(request)
+
+                login(request, user)
 
                 return redirect("index")
 
@@ -149,11 +174,101 @@ def logine(request):
 
 
 
-def post_details(request):
+
+
+
+
+def post_details(request, slug):
+    post = get_object_or_404(Advertisement, slug=slug)
     the_id_of_post = request.POST.get("one_post")
     the_one_post = Advertisement.objects.filter(id=the_id_of_post).first()
     if_yours_post = Advertisement.objects.filter(id=the_id_of_post, athour=request.user.username).first()
-    return render(request, "app_start/see_one_post.html", {"the_one_post":the_one_post, "if_yours_post":if_yours_post})
+    return render(request, "app_start/see_one_post.html", {"the_one_post":the_one_post, "if_yours_post":if_yours_post, "post":post})
+
+
+
+
+def delete_enumerative(request, name_of_post):
+    count = 0
+
+
+
+
+    searched_posts = Searched_posts(request.POST)
+    my_pagination = Pagination.objects.filter(name=request.user.username)
+    etnumerative = Enumerative.objects.all()
+    posts = Advertisement.objects.all()[0:3]
+    categorys = Category.objects.all()
+    my_posts = Advertisement.objects.filter(athour=request.user.username)
+    my_etnumerative = Enumerative.objects.filter(name=request.user.username)
+
+    for i in my_pagination:
+        count = i.count
+
+    for i in my_etnumerative:
+        if name_of_post in i.enumerative:
+            i.enumerative.remove(name_of_post)
+            i.save()
+
+    return render(request, "app_start/index.html", {
+        "posts":posts,
+        "my_posts":my_posts,
+        "etnumerative":etnumerative,
+        "posts":posts,
+        'searched_posts':searched_posts,
+        "count":count,
+        "categorys":categorys,})
+
+
+
+
+def add_to_enumerative(request, name_of_post):
+    list_of_my_etnumerative = []
+    count = 0
+
+    searched_posts = Searched_posts(request.POST)
+    my_pagination = Pagination.objects.filter(name=request.user.username)
+    the_id_of_post = request.POST.get("one_post")
+    the_one_post = Advertisement.objects.filter(id=the_id_of_post).first()
+    if_yours_post = Advertisement.objects.filter(id=the_id_of_post, athour=request.user.username).first()
+    etnumerative = Enumerative.objects.all()
+    posts = Advertisement.objects.all()[0:3]
+    categorys = Category.objects.all()
+    my_posts = Advertisement.objects.filter(athour=request.user.username)
+    my_etnumerative = Enumerative.objects.filter(name=request.user.username)
+
+    for i in my_pagination:
+        count = i.count
+
+    if not my_etnumerative:
+        Enumerative.objects.create(name=request.user.username, enumerative=[])
+    for i in my_etnumerative:
+        if not name_of_post in i.enumerative:
+            i.enumerative.append(name_of_post)
+            i.save()
+    for iee in my_etnumerative:
+        for ie in iee.enumerative:
+            list_of_my_etnumerative.append(ie)
+    list_of_my_etnumerative = Advertisement.objects.filter(name__in=list_of_my_etnumerative)
+    print(list_of_my_etnumerative)
+    if if_yours_post:
+        return render(request, "app_start/see_one_post.html", {
+        "posts":posts,
+        "my_posts":my_posts,
+        "etnumerative":etnumerative,
+        "the_one_post":the_one_post,
+        "if_yours_post":if_yours_post,
+        "posts  ":posts})
+    return render(request, "app_start/index.html", {
+        "posts":posts,
+        "my_posts":my_posts,
+        "etnumerative":etnumerative,
+        "the_one_post":the_one_post,
+        "if_yours_post":if_yours_post,
+        "posts":posts,
+        'searched_posts':searched_posts,
+        "count":count,
+        "categorys":categorys,})
 
 
 
